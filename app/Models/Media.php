@@ -1,22 +1,24 @@
 <?php
 
+
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Media extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'chapter_id',
-        'type',  // 'image' ou 'video'
-        'url',
+        'section_id',
+        'type', // 'image' ou 'video'
+        'path',
     ];
 
-    public function chapter()
+    // Un média appartient à une section
+    public function section()
     {
-        return $this->belongsTo(Chapter::class);
+        return $this->belongsTo(Section::class);
     }
 }
